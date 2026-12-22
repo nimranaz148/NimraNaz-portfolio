@@ -31,11 +31,13 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 /**
- * Web3Forms access key (free at https://web3forms.com). It is meant to be used
- * from the browser, so it can be public. When it is not set, the form opens
- * the visitor's email app instead.
+ * Web3Forms access key for the "Portfolio Contact Form" (https://app.web3forms.com).
+ * Web3Forms keys are public by design and meant for client-side code, so it is
+ * kept here; NEXT_PUBLIC_WEB3FORMS_KEY overrides it. If neither were set, the
+ * form would open the visitor's email app instead.
  */
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const WEB3FORMS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "680fbb1b-118a-4a2b-819b-1829d6f11a59";
 
 export default function ContactSection({ data }: ContactSectionProps) {
   const containerRef = useRef<HTMLElement>(null);
