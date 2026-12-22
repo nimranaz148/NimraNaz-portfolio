@@ -403,7 +403,7 @@ export const portfolioData: PortfolioData = {
     },
     // Cal.com booking path (the part after cal.com/), e.g. "your-username/30min".
     // The "Book a call" card stays hidden until this is filled in.
-    calLink: "",
+    calLink: "nimra-naz-xsh3bl/30min",
   },
 
   // ─── Footer ─────────────────────────────────────────────────
