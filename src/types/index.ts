@@ -76,6 +76,10 @@ export interface ProjectItem {
   outcomes?: string;
   liveUrl?: string;
   sourceUrl?: string;
+  /** Path to a demo video in /public, shown at the top of the card */
+  videoUrl?: string;
+  /** Poster image shown before the demo video plays */
+  posterUrl?: string;
   featured?: boolean;
 }
 

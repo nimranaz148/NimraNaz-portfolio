@@ -160,13 +160,15 @@ export const portfolioData: PortfolioData = {
       },
       {
         id: "proj-2",
-        title: "AI Service Marketplace",
+        title: "Atelier AI — AI Service Marketplace",
         category: "Agentic AI & Full-Stack",
         description:
-          "An agentic AI application — a full-stack marketplace where autonomous AI agents power service discovery, categorized listings, and guided ordering, with a modern navigation and responsive layout.",
-        techTags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Agentic AI", "OpenAI Agents SDK"],
-        outcomes: "End-to-end agentic marketplace architecture for browsing and ordering AI solutions",
+          "A multi-agent marketplace for booking local service providers in Pakistan. Customers ask by voice or chat in Roman Urdu, Urdu, or English (\"Mujhe AC technician chahiye\"), and AI agents parse the intent, find nearby providers, rank them, and confirm the booking. Customer, provider, and admin dashboards share one connected system.",
+        techTags: ["Next.js", "FastAPI", "OpenAI Agents SDK", "Vapi Voice AI", "Supabase PostGIS", "Celery & Redis"],
+        outcomes: "Five-agent pipeline (intent, discovery, ranking, booking, follow-up) with live agent traces",
         sourceUrl: "https://github.com/nimranaz148/ai-service-marketplace",
+        videoUrl: "/projects/ai-service-marketplace.mp4",
+        posterUrl: "/projects/ai-service-marketplace-poster.jpg",
         featured: true,
       },
       {

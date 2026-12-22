@@ -26,6 +26,22 @@ export default function ProjectCard({ project, data, className }: ProjectCardPro
         className
       )}
     >
+      {/* Demo video */}
+      {item.videoUrl && (
+        <div className="relative -mx-6 -mt-6 mb-5 aspect-[4/5] overflow-hidden rounded-t-xl bg-neutral-100">
+          <video
+            src={item.videoUrl}
+            poster={item.posterUrl}
+            controls
+            muted
+            playsInline
+            preload="none"
+            className="h-full w-full object-cover"
+            aria-label={`${item.title} demo video`}
+          />
+        </div>
+      )}
+
       {/* Category badge */}
       <span className="inline-block text-xs font-mono font-medium text-primary bg-primary-light px-3 py-1 rounded-full mb-4">
         {item.category}
