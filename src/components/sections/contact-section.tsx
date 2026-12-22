@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Mail, Send, Check, Loader2 } from "lucide-react";
+import { Mail, Send, Check, Loader2, CalendarDays, X } from "lucide-react";
 import { Github, Linkedin, Twitter } from "@/components/ui/social-icons";
 import type { ContactData } from "@/types";
 import SectionHeading from "@/components/ui/section-heading";
@@ -30,6 +30,13 @@ const formSchema = z.object({
 
 type FormData = z.infer<typeof formSchema>;
 
+/**
+ * Web3Forms access key (free at https://web3forms.com). It is meant to be used
+ * from the browser, so it can be public. When it is not set, the form opens
+ * the visitor's email app instead.
+ */
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
 export default function ContactSection({ data }: ContactSectionProps) {
   const containerRef = useRef<HTMLElement>(null);
   const watermarkRef = useRef<HTMLDivElement>(null);
@@ -38,6 +45,8 @@ export default function ContactSection({ data }: ContactSectionProps) {
   const submitContentRef = useRef<HTMLDivElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const calDialogRef = useRef<HTMLDialogElement>(null);
 
   const {
     register,
@@ -104,20 +113,57 @@ export default function ContactSection({ data }: ContactSectionProps) {
     { dependencies: [isSubmitting, isSuccess], scope: containerRef }
   );
 
-  const onSubmit = async (formData: FormData) => {
-    setIsSubmitting(true);
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 2000));
-    console.log("Form submitted:", formData);
-    setIsSubmitting(false);
-    setIsSuccess(true);
-    reset();
+  const contactEmail = (
+    data.socials?.email ||
+    data.socialLinks?.find((s) => s.platform.toLowerCase().includes("email"))?.url ||
+    ""
+  ).replace(/^mailto:/, "");
 
-    // Reset success message after 5 seconds
-    setTimeout(() => {
-      setIsSuccess(false);
-    }, 5000);
+  const onSubmit = async (formData: FormData) => {
+    setSubmitError(null);
+    const name = `${formData.firstName} ${formData.lastName}`;
+
+    // Without a Web3Forms key, fall back to the visitor's email app with the
+    // message filled in, so no message is ever silently dropped.
+    if (!WEB3FORMS_KEY) {
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(`${formData.message}\n\n${name}\n${formData.email}`);
+      window.location.assign(`mailto:${contactEmail}?subject=${subject}&body=${body}`);
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Portfolio inquiry from ${name}`,
+          from_name: "Portfolio contact form",
+          name,
+          email: formData.email,
+          message: formData.message,
+        }),
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || !result.success) {
+        throw new Error(result.message || "Request failed");
+      }
+      setIsSuccess(true);
+      reset();
+      setTimeout(() => setIsSuccess(false), 5000);
+    } catch {
+      setSubmitError(
+        `Sorry, your message could not be sent. Please try again, or email me at ${contactEmail}.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const openCalendar = () => calDialogRef.current?.showModal();
+  const closeCalendar = () => calDialogRef.current?.close();
 
   return (
     <section
@@ -125,7 +171,9 @@ export default function ContactSection({ data }: ContactSectionProps) {
       ref={containerRef}
       className="relative w-full py-24 md:py-32 overflow-hidden bg-background"
     >
-      <Ticker text={data.headline || "GET IN TOUCH"} />
+      <div className="mb-12 md:mb-16">
+        <Ticker text={data.headline || "GET IN TOUCH"} />
+      </div>
 
       <div
         ref={watermarkRef}
@@ -136,7 +184,7 @@ export default function ContactSection({ data }: ContactSectionProps) {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
-        <SectionHeading number="04" title="Contact" />
+        <SectionHeading number={data.sectionNumber || "06"} title="Contact" />
 
         <div className="mt-16 md:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left Column: Form */}
@@ -305,6 +353,12 @@ export default function ContactSection({ data }: ContactSectionProps) {
                     )}
                   </div>
                 </button>
+
+                {submitError && (
+                  <p role="alert" className="text-sm text-destructive text-center">
+                    {submitError}
+                  </p>
+                )}
               </form>
             </div>
           </div>
@@ -347,6 +401,28 @@ export default function ContactSection({ data }: ContactSectionProps) {
                 </span>
                 Usually replies within 24 hours
               </div>
+
+              {data.calLink && (
+                <div className="mt-8 rounded-xl border border-border bg-card p-6 shadow-sm">
+                  <div className="flex items-center gap-3 mb-2">
+                    <CalendarDays className="w-5 h-5 text-primary" aria-hidden="true" />
+                    <h3 className="font-display text-xl font-bold text-foreground">
+                      Prefer to talk?
+                    </h3>
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-5">
+                    Pick a time that suits you and book a short call with me directly.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={openCalendar}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary-hover transition-colors"
+                  >
+                    <CalendarDays className="w-4 h-4" aria-hidden="true" />
+                    Book a call
+                  </button>
+                </div>
+              )}
             </div>
 
             <div className="relative aspect-square w-full max-w-sm mx-auto lg:mt-auto rounded-2xl overflow-hidden shadow-2xl">
@@ -361,6 +437,38 @@ export default function ContactSection({ data }: ContactSectionProps) {
           </div>
         </div>
       </div>
+
+      {data.calLink && (
+        <dialog
+          ref={calDialogRef}
+          aria-label="Book a call"
+          onClick={(e) => {
+            // Clicking the backdrop (the dialog element itself) closes it
+            if (e.target === e.currentTarget) closeCalendar();
+          }}
+          className="m-auto w-[95vw] max-w-4xl h-[85vh] rounded-2xl p-0 bg-card shadow-2xl backdrop:bg-black/60"
+        >
+          <div className="flex h-full flex-col">
+            <div className="flex items-center justify-between border-b border-border px-5 py-3">
+              <span className="font-medium text-foreground">Book a call</span>
+              <button
+                type="button"
+                onClick={closeCalendar}
+                className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-secondary"
+                aria-label="Close booking calendar"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <iframe
+              src={`https://cal.com/${data.calLink}?embed=true&theme=light`}
+              title="Cal.com booking calendar"
+              className="w-full flex-1 border-0"
+              loading="lazy"
+            />
+          </div>
+        </dialog>
+      )}
     </section>
   );
 }

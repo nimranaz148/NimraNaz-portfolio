@@ -160,8 +160,10 @@ export default function Navbar({ monogram, activeSection }: NavbarProps) {
       <header
         ref={headerRef}
         className={cn(
-          "fixed top-4 left-1/2 z-50 flex -translate-x-1/2 items-center justify-between rounded-full px-4 py-2 transition-all duration-300",
-          scrolled ? "glass shadow-xl py-2 w-[95%] md:w-auto" : "glass py-3 w-[95%] md:w-auto",
+          // Centered with inset + auto margins rather than a translate: the GSAP
+          // entrance tween writes the transform and would wipe out a translate-x.
+          "fixed top-4 inset-x-0 mx-auto z-50 flex items-center justify-between rounded-full px-4 py-2 transition-[padding,box-shadow,background-color] duration-300",
+          scrolled ? "glass shadow-xl py-2 w-[95%] md:w-fit" : "glass py-3 w-[95%] md:w-fit",
           "md:px-6"
         )}
       >

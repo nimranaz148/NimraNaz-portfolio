@@ -401,6 +401,9 @@ export const portfolioData: PortfolioData = {
       twitter: "https://x.com/NazNimranaz148",
       email: "mailto:nimranaz148@gmail.com",
     },
+    // Cal.com booking path (the part after cal.com/), e.g. "your-username/30min".
+    // The "Book a call" card stays hidden until this is filled in.
+    calLink: "",
   },
 
   // ─── Footer ─────────────────────────────────────────────────

@@ -43,7 +43,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
     <section 
       id="projects" 
       ref={containerRef}
-      className="relative py-24 md:py-32 w-full overflow-hidden bg-background"
+      className="relative py-24 md:py-32 w-full overflow-x-clip bg-background"
     >
       {/* Watermark Typography */}
       <div
@@ -66,7 +66,7 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
 
         <div className="flex flex-col lg:flex-row gap-12 items-start mt-12">
           {/* Character Image (Desktop Left) */}
-          <div className="hidden lg:block w-1/3 relative shrink-0 sticky top-32">
+          <div className="hidden lg:block w-1/3 shrink-0 sticky top-32">
             <div className="relative aspect-[3/4] w-full max-w-sm mx-auto rounded-xl overflow-hidden shadow-xl border border-card/50">
               <Image
                 src="/characters/pointing-right.jpg"
@@ -95,10 +95,11 @@ export default function ProjectsSection({ data }: ProjectsSectionProps) {
           {/* Cards Grid */}
           <div 
             ref={gridRef}
-            className="w-full lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6"
+            className="w-full lg:w-2/3 columns-1 md:columns-2 gap-6"
           >
+            {/* Masonry columns, so a tall card (such as one with a video) leaves no gap beside it */}
             {data.items?.map((project, index) => (
-              <div key={project.id || index} className="project-card">
+              <div key={project.id || index} className="project-card mb-6 break-inside-avoid">
                 <ProjectCard data={project} />
               </div>
             ))}

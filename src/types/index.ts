@@ -139,6 +139,8 @@ export interface ContactData {
     twitter?: string;
     email?: string;
   };
+  /** Cal.com booking path, e.g. "your-username/30min". Leave empty to hide the "Book a call" card. */
+  calLink?: string;
 }
 
 // ─── Footer ─────────────────────────────────────────────────────
