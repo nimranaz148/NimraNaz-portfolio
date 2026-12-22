@@ -62,17 +62,31 @@ const experienceItemsList = [
   },
   {
     id: "exp-4",
+    company: "University of Karachi",
+    role: "Bachelor of Science in Computer Science (BSCS)",
+    type: "training" as const,
+    startDate: "2019",
+    endDate: "2023",
+    description: [
+      "Completed a four-year computer science degree covering programming, data structures, algorithms, databases, and software engineering",
+      "Built a strong foundation in computing fundamentals that underpins full-stack development and Agentic AI work",
+    ],
+    metrics: ["BSCS", "Computer Science"],
+    accentCard: true,
+  },
+  {
+    id: "exp-5",
     company: "Sir Syed Government Girls College",
     role: "Intermediate (F.Sc)",
     type: "training" as const,
-    startDate: "2022",
-    endDate: "2024",
+    startDate: "2017",
+    endDate: "2019",
     description: [
       "Completed higher secondary education building strong analytical and mathematical problem-solving foundations",
       "Cultivated dedication to computer technologies, autonomous agents, and software engineering",
     ],
     metrics: ["F.Sc Science", "Analytical Thinking"],
-    accentCard: true,
+    accentCard: false,
   },
 ];
 
@@ -121,7 +135,7 @@ export const portfolioData: PortfolioData = {
       "When I'm not coding, you'll find me working on real-world projects, exploring Agentic AI and automation, or learning new technologies to push my skills further and create more intelligent solutions for the web.",
     ],
     personalFacts: [
-      { label: "Academics", value: "F.Sc, Sir Syed Govt Girls College" },
+      { label: "Academics", value: "BSCS, University of Karachi" },
       { label: "Certifications", value: "Panaversity Certified (Agentic AI & Web)" },
       { label: "Technology", value: "React, Next.js, Node.js, Python & AI" },
       { label: "Focus", value: "Agentic AI, Automation & AI Applications" },
@@ -352,12 +366,12 @@ export const portfolioData: PortfolioData = {
       },
       {
         id: "ach-5",
-        title: "Intermediate (F.Sc) Science Graduate",
-        description: "Graduated with F.Sc from Sir Syed Government Girls College with core discipline in science and mathematics.",
+        title: "BSCS Graduate, University of Karachi",
+        description: "Graduated with a Bachelor of Science in Computer Science from the University of Karachi, after completing F.Sc at Sir Syed Government Girls College.",
         type: "fellowship",
-        date: "2024",
-        stat: "F.Sc",
-        organization: "Sir Syed College",
+        date: "2023",
+        stat: "BSCS",
+        organization: "University of Karachi",
       },
       {
         id: "ach-6",
