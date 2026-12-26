@@ -173,6 +173,21 @@ export const portfolioData: PortfolioData = {
         featured: true,
       },
       {
+        id: "proj-hunar",
+        title: "Hunar — AI Business Partner for Women Entrepreneurs",
+        category: "Agentic AI & Full-Stack",
+        description:
+          "An AI business partner for Pakistani women starting home-based businesses. Founders chat in Roman Urdu or English to get a business plan, pricing, and a 30-day launch roadmap, plus a content calendar with Roman Urdu captions. A marketplace of admin-approved mentors steps in where the AI stops, and a weekly AI coach reviews progress.",
+        techTags: ["Next.js", "FastAPI", "OpenAI Agents SDK", "Gemini 2.5 Flash", "PostgreSQL (Supabase)", "Tavily Search"],
+        outcomes: "Twelve specialist agents under one orchestrator, with three human approval gates",
+        liveUrl: "https://hunar-ai-six.vercel.app/",
+        sourceUrl: "https://github.com/nimranaz148/Hunar-Ai",
+        videoUrl: "/projects/hunar-ai.mp4",
+        posterUrl: "/projects/hunar-ai-poster.jpg",
+        videoAspect: "16/9",
+        featured: true,
+      },
+      {
         id: "proj-2",
         title: "Atelier AI — AI Service Marketplace",
         category: "Agentic AI & Full-Stack",

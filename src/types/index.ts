@@ -80,6 +80,8 @@ export interface ProjectItem {
   videoUrl?: string;
   /** Poster image shown before the demo video plays */
   posterUrl?: string;
+  /** Shape of the demo video's frame; defaults to portrait 4:5 */
+  videoAspect?: "4/5" | "16/9";
   featured?: boolean;
 }
 

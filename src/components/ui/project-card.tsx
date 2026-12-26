@@ -28,7 +28,11 @@ export default function ProjectCard({ project, data, className }: ProjectCardPro
     >
       {/* Demo video */}
       {item.videoUrl && (
-        <div className="relative -mx-6 -mt-6 mb-5 aspect-[4/5] overflow-hidden rounded-t-xl bg-neutral-100">
+        <div
+          className={`relative -mx-6 -mt-6 mb-5 overflow-hidden rounded-t-xl bg-neutral-100 ${
+            item.videoAspect === "16/9" ? "aspect-video" : "aspect-[4/5]"
+          }`}
+        >
           <video
             src={item.videoUrl}
             poster={item.posterUrl}
